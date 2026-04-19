@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Form Filler - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚙️ Auto Form Filler Settings</h1>
+    </header>
+
+    <!-- API Configuration -->
+    <section class="settings-section">
+      <h2>API Configuration</h2>
+      <p class="section-description">Configure your profile data source API</p>
+      
+      <div class="form-group">
+        <label for="api-base-url">API Base URL</label>
+        <input type="url" id="api-base-url" placeholder="https://api.example.com">
+        <span class="help-text">The base URL of your profile API endpoint</span>
+      </div>
+      
+      <div class="form-group">
+        <label for="api-key">API Key / Token</label>
+        <input type="password" id="api-key" placeholder="Your API key or token">
+        <span class="help-text">Authentication token for API access (optional)</span>
+      </div>
+      
+      <div class="button-group">
+        <button id="btn-test-api" class="btn btn-primary">Test Connection</button>
+        <button id="btn-save-api" class="btn btn-success">Save API Settings</button>
+      </div>
+      
+      <div id="api-test-result" class="test-result hidden"></div>
+    </section>
+
+    <!-- General Settings -->
+    <section class="settings-section">
+      <h2>General Settings</h2>
+      
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="debug-mode">
+          <span>Debug Mode</span>
+          <span class="help-text">Enable detailed logging in browser console</span>
+        </label>
+      </div>
+      
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="auto-fill-enabled" checked>
+          <span>Auto-Fill Enabled</span>
+          <span class="help-text">Automatically fill forms when profile is available</span>
+        </label>
+      </div>
+      
+      <div class="checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="review-mode" checked>
+          <span>Review Mode</span>
+          <span class="help-text">Show fields for review before filling</span>
+        </label>
+      </div>
+      
+      <div class="button-group">
+        <button id="btn-save-general" class="btn btn-success">Save Settings</button>
+      </div>
+    </section>
+
+    <!-- Site-Specific Rules -->
+    <section class="settings-section">
+      <h2>Site-Specific Rules</h2>
+      <p class="section-description">Custom rules for specific websites</p>
+      
+      <div class="form-group">
+        <label for="site-domain">Domain</label>
+        <input type="text" id="site-domain" placeholder="example.com">
+      </div>
+      
+      <div class="form-group">
+        <label for="site-rules-json">Rules (JSON)</label>
+        <textarea id="site-rules-json" rows="6" placeholder='{"selectors": {"first_name": "#firstName"}, "ignoredFields": ["newsletter"]}'></textarea>
+        <span class="help-text">Define custom selectors and field mappings</span>
+      </div>
+      
+      <div class="button-group">
+        <button id="btn-add-rule" class="btn btn-primary">Add Rule</button>
+      </div>
+      
+      <div id="site-rules-list" class="rules-list"></div>
+    </section>
+
+    <!-- Data Management -->
+    <section class="settings-section">
+      <h2>Data Management</h2>
+      
+      <div class="button-group">
+        <button id="btn-export" class="btn btn-secondary">Export Settings</button>
+        <button id="btn-import" class="btn btn-secondary">Import Settings</button>
+        <input type="file" id="import-file" accept=".json" class="hidden">
+      </div>
+      
+      <div class="button-group">
+        <button id="btn-clear-cache" class="btn btn-warning">Clear Cache</button>
+        <button id="btn-reset-all" class="btn btn-danger">Reset All Settings</button>
+      </div>
+    </section>
+
+    <!-- Field Mapping Reference -->
+    <section class="settings-section">
+      <h2>Supported Field Keys</h2>
+      <p class="section-description">These are the internal field keys used for mapping</p>
+      
+      <div class="field-keys-grid">
+        <div class="field-key-item">
+          <strong>Personal</strong>
+          <ul>
+            <li>first_name</li>
+            <li>last_name</li>
+            <li>full_name</li>
+            <li>gender</li>
+          </ul>
+        </div>
+        <div class="field-key-item">
+          <strong>Date of Birth</strong>
+          <ul>
+            <li>dob_full</li>
+            <li>birth_day</li>
+            <li>birth_month</li>
+            <li>birth_year</li>
+          </ul>
+        </div>
+        <div class="field-key-item">
+          <strong>Contact</strong>
+          <ul>
+            <li>email</li>
+            <li>phone</li>
+            <li>mobile_phone</li>
+          </ul>
+        </div>
+        <div class="field-key-item">
+          <strong>Address</strong>
+          <ul>
+            <li>street_address</li>
+            <li>address_line_1</li>
+            <li>address_line_2</li>
+            <li>postcode</li>
+            <li>city</li>
+            <li>country</li>
+          </ul>
+        </div>
+        <div class="field-key-item">
+          <strong>Identity</strong>
+          <ul>
+            <li>nationality</li>
+            <li>second_nationality</li>
+            <li>place_of_birth</li>
+            <li>country_of_birth</li>
+            <li>passport_number</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Auto Form Filler v1.0.0</p>
+      <p class="small-text">Your data is stored locally and never sent to external servers except your configured API.</p>
+    </footer>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>
