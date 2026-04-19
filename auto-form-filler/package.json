@@ -1,0 +1,22 @@
+{
+  "name": "auto-form-filler",
+  "version": "1.0.0",
+  "description": "Smart auto form filling Chrome extension with API integration and intelligent field detection",
+  "scripts": {
+    "build": "echo 'No build step required - vanilla JS'",
+    "watch": "echo 'No watch step required - vanilla JS'",
+    "test": "echo 'Run manual tests in Chrome'",
+    "zip": "bestzip extension.zip manifest.json src/* assets/*"
+  },
+  "keywords": [
+    "chrome-extension",
+    "form-filler",
+    "autofill",
+    "manifest-v3"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "bestzip": "^2.2.1"
+  }
+}
